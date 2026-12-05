@@ -281,7 +281,7 @@ export default class Client {
       fetch(url, {
         method: 'POST',
         headers,
-        credentials:"include"
+        credentials:"include",
         // `request` is itself JSON-encoded as a string, not a nested object - the server parses
         // it as a second, inner JSON document. Sending it as a plain object 500s.
         body: JSON.stringify({ arguments: { request: JSON.stringify(bodyParams) } }),

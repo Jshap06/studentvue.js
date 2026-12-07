@@ -324,8 +324,13 @@ export default class Client {
       throw new RequestException(error);
     }
 
-    //@ts-ignore
-    this.__authenitcatedCookies_ = response.headers.getSetCookie().map((cookie:string) => cookie.split(";")[0]).join("; ");
+    // Multiple Set-Cookie headers come back from `get` joined by ", ". Only split on commas
+    // followed by a new `name=`, so commas inside attributes like `Expires=Wed, 09 Jun ...` survive.
+    this.__authenitcatedCookies_ = (response.headers.get('set-cookie') ?? '')
+      .split(/,\s*(?=[^;,\s]+=)/)
+      .map((cookie: string) => cookie.split(';')[0].trim())
+      .filter((cookie: string) => cookie.length > 0)
+      .join('; ');
 
     return result.data as T;
   }

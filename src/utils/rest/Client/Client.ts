@@ -324,6 +324,7 @@ export default class Client {
       throw new RequestException(error);
     }
 
+    //@ts-ignore
     this.__authenitcatedCookies_ = response.headers.getSetCookie().map((cookie:string) => cookie.split(";")[0]).join("; ");
 
     return result.data as T;

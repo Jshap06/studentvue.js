@@ -48,6 +48,7 @@ function getDateMMDDYY(): string {
 }
 
 
+
 function generateKey() : string {
   try {
     // Prepare key and IV
@@ -129,6 +130,7 @@ export default class Client {
   private __username__: string;
   private __password__: string;
   private __district__: string;
+  private __authenitcatedCookies_:string="";
 
   private static url: string;
   private readonly isParent: number;
@@ -146,6 +148,10 @@ export default class Client {
 
   public get district(): string {
     return this.__district__;
+  }
+
+  public get authenticatedCookies():string{
+    return this.__authenitcatedCookies_;
   }
 
   public get username(): string {
@@ -318,6 +324,8 @@ export default class Client {
       const error: ParsedRequestError = { message: result.error.message ?? 'Unknown error from StudentVUE REST API' };
       throw new RequestException(error);
     }
+
+    this.__authenitcatedCookies_ = response.headers.getSetCookie().map(cookie => cookie.split(";")[0]).join("; ");
 
     return result.data as T;
   }

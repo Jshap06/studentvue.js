@@ -23,7 +23,7 @@ export default abstract class File<T> extends soap.Client {
      * other one is only used as a fallback - see `utils/fallback`.
      */
     private readonly api;
-    constructor(credentials: LoginCredentials, documentGu: string, methodName: string, restMethodName?: string, api?: ApiType);
+    constructor(credentials: LoginCredentials, documentGu: string, methodName: string, restMethodName?: string, api?: ApiType, purl?: string | undefined);
     /**
      * Parse the response into an ordinary object. This method must be written for every class
      * that extends File. When `restMethodName` is set (REST path), this receives the REST JSON

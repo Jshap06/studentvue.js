@@ -372,7 +372,7 @@ declare module 'studentvue/StudentVue/File/File' {
         */
     export default abstract class File<T> extends soap.Client {
             readonly documentGu: string;
-            constructor(credentials: LoginCredentials, documentGu: string, methodName: string, restMethodName?: string, api?: ApiType);
+            constructor(credentials: LoginCredentials, documentGu: string, methodName: string, restMethodName?: string, api?: ApiType, purl?: string | undefined);
             /**
                 * Parse the response into an ordinary object. This method must be written for every class
                 * that extends File. When `restMethodName` is set (REST path), this receives the REST JSON
@@ -1480,7 +1480,7 @@ declare module 'studentvue/StudentVue/Document/Document' {
                 * `get()` ended up using - see `utils/fallback`.
                 */
             protected parseXMLObject(json: any): DocumentFile[];
-            constructor(doc: StudentDocumentDataJSON, credentials: LoginCredentials, api?: ApiType);
+            constructor(doc: StudentDocumentDataJSON, credentials: LoginCredentials, api: ApiType | undefined, purl: string | undefined);
     }
 }
 
@@ -2152,6 +2152,7 @@ declare module 'studentvue/utils/rest/Client/Client' {
             static appName: string;
             static appVersion: string;
             get district(): string;
+            get authenticatedCookies(): string;
             get username(): string;
             get password(): string;
             get proxyUrl(): string;

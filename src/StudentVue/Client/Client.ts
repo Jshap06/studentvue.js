@@ -957,7 +957,7 @@ export default class Client extends rest.Client {
         .then((xmlObject): [StudentDocumentDataJSON[], any] => [parseDocumentsXML(xmlObject), xmlObject.extraData]);
 
     return withFallback(this.api, restFetch, soapFetch).then(([docs, extraData]): [Document[], any] => [
-      docs.map((doc) => new Document(doc, this.credentials, this.api)),
+      docs.map((doc) => new Document(doc, this.credentials, this.api,this.proxyUrl)),
       extraData,
     ]);
   }

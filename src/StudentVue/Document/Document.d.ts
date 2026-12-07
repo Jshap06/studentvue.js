@@ -28,5 +28,5 @@ export default class Document extends File<DocumentFile[]> {
      * `get()` ended up using - see `utils/fallback`.
      */
     protected parseXMLObject(json: any): DocumentFile[];
-    constructor(doc: StudentDocumentDataJSON, credentials: LoginCredentials, api?: ApiType);
+    constructor(doc: StudentDocumentDataJSON, credentials: LoginCredentials, api: ApiType | undefined, purl: string | undefined);
 }

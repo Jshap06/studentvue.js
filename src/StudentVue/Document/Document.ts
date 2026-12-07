@@ -60,8 +60,8 @@ export default class Document extends File<DocumentFile[]> {
     }));
   }
 
-  public constructor(doc: StudentDocumentDataJSON, credentials: LoginCredentials, api: ApiType = 'rest') {
-    super(credentials, doc.documentGU, 'GetContentOfAttachedDoc', 'GetStudentDocumentContent', api);
+  public constructor(doc: StudentDocumentDataJSON, credentials: LoginCredentials, api: ApiType = 'rest',purl:string|undefined) {
+    super(credentials, doc.documentGU, 'GetContentOfAttachedDoc', 'GetStudentDocumentContent', api,purl);
 
     /**
      * The properties of the file

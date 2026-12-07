@@ -34,9 +34,10 @@ export default abstract class File<T> extends soap.Client {
     documentGu: string,
     methodName: string,
     restMethodName?: string,
-    api: ApiType = 'rest'
+    api: ApiType = 'rest',
+    purl?:string|undefined
   ) {
-    super(credentials);
+    super(credentials,purl);
 
     /**
      * The DocumentGU of the file so that it can be fetched from synergy servers
@@ -94,6 +95,7 @@ export default abstract class File<T> extends soap.Client {
    * ```
    */
   public get(): Promise<T> {
+    console.log("hello, who am I? who is anyone, really.",this.proxyUrl)
     const soapGet = () =>
       super
         .processRequest<Record<string, unknown>>({

@@ -53,7 +53,7 @@ export default class Client {
     private __username__;
     private __password__;
     private __district__;
-    private __authenticatedCookies__:string;
+    private __authenitcatedCookies_;
     private static url;
     private readonly isParent;
     encrypted: boolean;
@@ -66,10 +66,10 @@ export default class Client {
     static appName: string;
     static appVersion: string;
     get district(): string;
+    get authenticatedCookies(): string;
     get username(): string;
     get password(): string;
     get proxyUrl(): string;
-    get authenticatedCookies():string;
     protected get credentials(): LoginCredentials;
     constructor(credentials: LoginCredentials, Purl?: string);
     private buildUrl;

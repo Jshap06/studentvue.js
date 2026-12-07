@@ -287,7 +287,6 @@ export default class Client {
       fetch(url, {
         method: 'POST',
         headers,
-        credentials:"include",
         // `request` is itself JSON-encoded as a string, not a nested object - the server parses
         // it as a second, inner JSON document. Sending it as a plain object 500s.
         body: JSON.stringify({ arguments: { request: JSON.stringify(bodyParams) } }),
@@ -325,7 +324,7 @@ export default class Client {
       throw new RequestException(error);
     }
 
-    this.__authenitcatedCookies_ = response.headers.getSetCookie().map(cookie => cookie.split(";")[0]).join("; ");
+    this.__authenitcatedCookies_ = response.headers.getSetCookie().map((cookie:string) => cookie.split(";")[0]).join("; ");
 
     return result.data as T;
   }
